@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="student-dashboard.css">
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <h3>Course System</h3>
+    <a href="admin-dashboard.html">Admin Dashboard</a>
+    <a href="course-details.html">Course Details</a>
+    <a href="course-list.html">Course List</a>
+    <a href="my-schedule.html">My Schedule</a>
+    <a href="manage-students.html">Manage Students</a>
+    <a href="student-dashboard.html" class="active" >Student Dashboard</a>
+    <a href="manage-courses.html">Manage Courses</a>
+  </div>
+
+  <div class="top">
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <div class="title">
+      <h1 id="welcomeMessage">Welcome back, Student</h1>
+      <p>Student Course Registration System</p>
+    </div>
+    <div class="student-badge">
+      ID: <strong id="studentId">20250142</strong>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <div class="status-grid">
+      <div class="card">
+        <p class="status-label">Total Registered Courses</p>
+        <p class="status-value" id="totalCourses">0</p>
+      </div>
+
+      <div class="card">
+        <p class="status-label">Total Credit Hours</p>
+        <p class="status-value" id="totalCredits">0</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Quick Access</h2>
+    <div class="quick-grid">
+      <div class="card quick-card">
+        <h3>Courses</h3>
+        <p>Browse available courses and register.</p>
+        <a href="course-list.html" class="btn-link">Go to Courses</a>
+      </div>
+
+      <div class="card quick-card">
+        <h3>My Schedule</h3>
+        <p>View your weekly registered courses.</p>
+        <a href="my-schedule.html" class="btn-link">Go to My Schedule</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">Registered Courses</h2>
+    <div>
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Course Name</th>
+            <th>Credits</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script>
+    const defaultStudent = {
+      name: "Maram Anwar",
+      id: "2025111"
+    };
+
+    const defaultCourses = [
+      { code: "CS101", name: "Intro to Programming", credits: 3 },
+      { code: "CS201", name: "Data Structures", credits: 3 },
+      { code: "SA110", name: "System Analysis", credits: 2 },
+      { code: "LG150", name: "Logic Design", credits: 4 }
+    ];
+
+    const student = JSON.parse(localStorage.getItem("currentStudent")) || defaultStudent;
+    const courses = JSON.parse(localStorage.getItem("registeredCourses")) || defaultCourses;
+
+    document.getElementById("welcomeMessage").textContent = "Welcome back, " + student.name;
+    document.getElementById("studentId").textContent = student.id;
+    document.getElementById("totalCourses").textContent = courses.length;
+
+    let totalCredits = 0;
+    for (let i = 0; i < courses.length; i++) {
+      totalCredits += courses[i].credits;
+    }
+    document.getElementById("totalCredits").textContent = totalCredits;
+
+    const tbody = document.getElementById("tbody");
+    tbody.innerHTML = "";
+
+    if (courses.length === 0) {
+      tbody.innerHTML = 
+      '<tr> <td colspan="4" class="empty">No registered courses</td> </tr>';
+    } 
+    else {
+      for (let i = 0; i < courses.length; i++) {
+        const c = courses[i];
+        tbody.innerHTML += `
+          <tr>
+            <td>${c.code}</td>
+            <td>${c.name}</td>
+            <td>${c.credits}</td>
+            <td><span class="badge-ok">Registered</span></td>
+          </tr>`;
+      }
+    }
+
+    function toggleMenu() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    document.addEventListener("click", function (e) {
+      const sidebar = document.getElementById("sidebar");
+      const clickedInside = sidebar.contains(e.target);
+      const clickedMenuBtn = e.target.closest(".menu-btn");
+
+      if (!clickedInside && !clickedMenuBtn) {
+        sidebar.classList.remove("open");
+      }
+    });
+  </script>
+</body>
+</html>
