@@ -43,20 +43,10 @@
       </select>
     </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Code</th>
-          <th>Name</th>
-          <th>Department</th>
-          <th>Credit Hours</th>
-          <th>Available Seats</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody id="tbody"></tbody>
-    </table>
   </div>
+
+  <div class="cards" id="cards"></div>
+
 </div>
 
 <script>
@@ -82,13 +72,13 @@
     { code: "DA101", name: "Data analysis", dept: "Software Engineering", credits: 3, capacity: 100, registered: 25 }
   ];
 
-  const tbody = document.getElementById("tbody");
+  const cards = document.getElementById("cards");
 
-  // Show the table (with search + department filter)
+  // Show the cards (with search + department filter)
   function showCourses() {
     const text = document.getElementById("search").value.toLowerCase().trim();
     const dept = document.getElementById("filter").value;
-    let rows = "";
+    let out = "";
     let count = 0;
 
     courses.forEach(c => {
@@ -98,20 +88,23 @@
       count++;
 
       const seats = c.capacity - c.registered;
-      rows += `
-        <tr>
-          <td>${c.code}</td>
-          <td>${c.name}</td>
-          <td>${c.dept}</td>
-          <td>${c.credits}</td>
-          <td><span class="seats ${seats === 0 ? "full" : ""}">${seats === 0 ? "Full" : seats}</span></td>
-          <td><button class="btn-view" onclick="viewDetails('${c.code}')">View Details</button></td>
-        </tr>`;
+      out += `
+        <div class="card">
+          <div class="card-head">
+            <span class="code">${c.code}</span>
+            <span class="seats ${seats === 0 ? "full" : ""}">${seats === 0 ? "Full" : seats + " seats left"}</span>
+          </div>
+          <h3>${c.name}</h3>
+          <p class="dept">${c.dept}</p>
+          <div class="info">
+            <div><span>Credit Hours</span><strong>${c.credits}</strong></div>
+            <div><span>Available Seats</span><strong>${seats}</strong></div>
+          </div>
+          <button class="btn-view" onclick="viewDetails('${c.code}')">View Details</button>
+        </div>`;
     });
 
-    tbody.innerHTML = count === 0
-      ? `<tr><td colspan="6" class="empty">No courses found</td></tr>`
-      : rows;
+    cards.innerHTML = count === 0 ? `<div class="empty">No courses found</div>` : out;
   }
 
   // Go to the details page for the selected course
