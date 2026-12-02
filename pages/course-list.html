@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course List</title>
+<link rel="stylesheet" href="course-list.css">
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+  <h3>Course System</h3>
+  <a href="admin-dashboard.html">Admin Dashboard</a>
+  <a href="course-details.html">Course Details</a>
+  <a href="course-list.html" class="active">Course List</a>
+  <a href="my-schedule.html">My Schedule</a>
+  <a href="manage-students.html">Manage Students</a>
+  <a href="student-dashboard.html">Student Dashboard</a>
+  <a href="manage-courses.html">Manage Courses</a>
+</div>
+
+<div class="top">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <div class="title">
+    <h1>Course List</h1>
+    <p>Browse all available courses</p>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="box">
+
+    <div class="tools">
+      <input id="search" placeholder="Search by course name or code..." oninput="showCourses()">
+      <select id="filter" onchange="showCourses()">
+        <option value="">All Departments</option>
+        <option>Computer Science</option>
+        <option>Artificial Intelligence</option>
+        <option>Information Technology</option>
+        <option>Information System</option>
+        <option>Software Engineering</option>
+      </select>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Credit Hours</th>
+          <th>Available Seats</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  // Sample data (registered = students already registered)
+  const courses = [
+    { code: "CS101", name: "Intro to Programming", dept: "Computer Science", credits: 3, capacity: 40, registered: 25 },
+    { code: "CS201", name: "Data Structures", dept: "Computer Science", credits: 3, capacity: 50, registered: 30 },
+    { code: "SA110", name: "System Analysis", dept: "Software Engineering", credits: 2, capacity: 50, registered: 25 },
+    { code: "LG150", name: "Logic Design", dept: "Information System", credits: 4, capacity: 85, registered: 80 },
+    { code: "DC101", name: "Data Communication", dept: "Information Technology", credits: 3, capacity: 40, registered: 25 },
+    { code: "DB101", name: "DataBase", dept: "Information System", credits: 3, capacity: 100, registered: 70 },
+    { code: "PL101", name: "Programming Language 2", dept: "Computer Science", credits: 3, capacity: 40, registered: 30 },
+    { code: "DM101", name: "Discrete Math", dept: "Computer Science", credits: 3, capacity: 70, registered: 65 },
+    { code: "SAP101", name: "Statistics and Probabilities", dept: "Artificial Intelligence", credits: 3, capacity: 80, registered: 70 },
+    { code: "PE101", name: "Professional Ethics", dept: "Information System", credits: 2, capacity: 90, registered: 85 },
+    { code: "CO101", name: "Convex Optimization Theory", dept: "Artificial Intelligence", credits: 3, capacity: 60, registered: 50 },
+    { code: "IS101", name: "Fundmentals of Information System", dept: "Information System", credits: 2, capacity: 100, registered: 70 },
+    { code: "ML101", name: "Machine learning", dept: "Artificial Intelligence", credits: 3, capacity: 70, registered: 50 },
+    { code: "ML201", name: "Multimedia", dept: "Software Engineering", credits: 3, capacity: 80, registered: 60 },
+    { code: "OS101", name: "Operating System", dept: "Information Technology", credits: 3, capacity: 40, registered: 20 },
+    { code: "BD101", name: "Big Data", dept: "Artificial Intelligence", credits: 4, capacity: 90, registered: 45 },
+    { code: "NE101", name: "Networks", dept: "Information Technology", credits: 3, capacity: 80, registered: 70 },
+    { code: "DA101", name: "Data analysis", dept: "Software Engineering", credits: 3, capacity: 100, registered: 25 }
+  ];
+
+  const tbody = document.getElementById("tbody");
+
+  // Show the table (with search + department filter)
+  function showCourses() {
+    const text = document.getElementById("search").value.toLowerCase().trim();
+    const dept = document.getElementById("filter").value;
+    let rows = "";
+    let count = 0;
+
+    courses.forEach(c => {
+      const matchText = c.name.toLowerCase().includes(text) || c.code.toLowerCase().includes(text);
+      const matchDept = dept === "" || c.dept === dept;
+      if (!matchText || !matchDept) return;
+      count++;
+
+      const seats = c.capacity - c.registered;
+      rows += `
+        <tr>
+          <td>${c.code}</td>
+          <td>${c.name}</td>
+          <td>${c.dept}</td>
+          <td>${c.credits}</td>
+          <td><span class="seats ${seats === 0 ? "full" : ""}">${seats === 0 ? "Full" : seats}</span></td>
+          <td><button class="btn-view" onclick="viewDetails('${c.code}')">View Details</button></td>
+        </tr>`;
+    });
+
+    tbody.innerHTML = count === 0
+      ? `<tr><td colspan="6" class="empty">No courses found</td></tr>`
+      : rows;
+  }
+
+  // Go to the details page for the selected course
+  function viewDetails(code) {
+    window.location.href = "course-details.html?code=" + encodeURIComponent(code);
+  }
+
+  // Open / close the sidebar
+  function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("open");
+  }
+
+  // Close the sidebar when clicking outside it
+  document.addEventListener("click", function (e) {
+    const sidebar = document.getElementById("sidebar");
+    const clickedInside = sidebar.contains(e.target);
+    const clickedMenuBtn = e.target.closest(".menu-btn");
+    if (!clickedInside && !clickedMenuBtn) sidebar.classList.remove("open");
+  });
+
+  showCourses();
+</script>
+</body>
+</html>
