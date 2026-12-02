@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login & Registration </title>
+
+    <link rel="stylesheet" href="registration.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">
+            <h1></h1>
+            <p>Student Course Registration System</p>
+        </div>
+
+        <div class="form-box">
+
+            <!-- Switch between Login and Registration -->
+            <input type="radio" name="tab" id="loginTab" checked>
+            <input type="radio" name="tab" id="registerTab">
+
+            <div class="tabs">
+                <label for="loginTab">Login</label>
+                <label for="registerTab">Registration</label>
+            </div>
+
+            <!-- Login Form -->
+            <form class="login-form">
+
+                <h2>Welcome Back!</h2>
+                <p class="subtitle">Login to your student account</p>
+
+                <label for="loginEmail">Student ID / Email</label>
+                <input
+                    type="text"
+                    id="loginEmail"
+                    placeholder="Enter your ID or Email"
+                    required
+                >
+
+                <label for="loginPassword">Password</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your Password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+
+                <p class="switch">
+                    Don't have an account?
+                    <label for="registerTab">Create New Account</label>
+                </p>
+
+            </form>
+
+            <!-- Registration Form -->
+            <form class="register-form">
+
+                <h2>Create Account</h2>
+                <p class="subtitle">Register as a new student</p>
+
+                <label for="studentEmail">Student ID / Email</label>
+                <input
+                    type="text"
+                    id="studentEmail"
+                    placeholder="Enter your ID or Email"
+                    required
+                >
+
+                <label for="newPassword">Password</label>
+                <input
+                    type="password"
+                    id="newPassword"
+                    placeholder="Create Password"
+                    required
+                >
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your Password"
+                    required
+                >
+
+                <button type="submit">Create Account</button>
+
+                <p class="switch">
+                    Already have an account?
+                    <label for="loginTab">Login</label>
+                </p>
+
+            </form>
+
+        </div>
+
+        <footer>
+        
+        </footer>
+
+    </div>
+
+</body>
+</html>

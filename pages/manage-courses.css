@@ -19,6 +19,17 @@ body { margin: 0; font-family: Arial, sans-serif; background: #f5f7fa; color: #1
 .menu-btn { background: none; border: none; color: #fff; font-size: 26px; padding: 0 6px; }
 .top .btn-dark { margin-left: auto; }
 
+/* Login / Register links in the header */
+.auth-links { display: flex; gap: 10px; }
+.auth-links a { padding: 9px 18px; border-radius: 6px; font-size: 14px; text-decoration: none; }
+.btn-login { border: 1px solid #fff; color: #fff; }
+.btn-login:hover { background: rgba(255,255,255,.15); }
+.btn-register { background: #fff; color: #03184f; border: 1px solid #fff; }
+
+/* Add Course button (inside the page) */
+.btn-add { background: #03184f; color: #fff; border-color: #03184f; padding: 10px 16px; }
+.btn-add:hover { background: #1e3a8a; }
+
 /* Main */
 .main { padding: 0 24px 24px; }
 
