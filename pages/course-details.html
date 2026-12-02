@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Details | Course System</title>
+  <link rel="stylesheet" href="course-details.css">
+</head>
+<body>
+  <section class="hero" id="top">
+    <p class="eyebrow">STUDENT PORTAL</p>
+    <h1>Find a course for this semester</h1>
+    <p>Search the course list, check the available seats, and register.</p>
+  </section>
+  <main class="page-layout">
+    <section class="catalog" id="catalog">
+      <div class="section-heading"><div><p class="eyebrow">COURSE CATALOG</p><h2>Available Courses</h2></div><span>18 courses</span></div>
+      <div class="filters">
+        <input id="search" oninput="filterCourses()" placeholder="Search by course name or code...">
+        <select id="department" onchange="filterCourses()">
+          <option value="">All Departments</option><option>Computer Science</option><option>Artificial Intelligence</option><option>Information Technology</option><option>Information System</option><option>Software Engineering</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Code</th><th>Course Name</th><th>Department</th><th>Credits</th><th>Capacity</th><th>Seats</th><th></th></tr></thead>
+          <tbody>
+            <tr class="course-row" data-description="Learn basic programming, problem solving, and how to write simple computer programs.">
+              <td>CS101</td>
+              <td>Intro to Programming</td>
+              <td>Computer Science</td>
+              <td>3</td>
+              <td>40</td>
+              <td id="s1">15</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+            <tr class="course-row" data-description="Study data structures such as lists, stacks, queues, and trees.">
+              <td>CS201</td>
+              <td>Data Structures</td>
+              <td>Computer Science</td>
+              <td>3</td>
+              <td>50</td>
+              <td id="s2">20</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+            <tr class="course-row" data-description="Learn how to analyze user needs and plan the features of an information system.">
+              <td>SA110</td>
+              <td>System Analysis</td>
+              <td>Software Engineering</td>
+              <td>2</td>
+              <td>50</td>
+              <td id="s3">25</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+            <tr class="course-row" data-description="Study logic gates, Boolean algebra, and the design of digital circuits.">
+              <td>LG150</td>
+              <td>Logic Design</td>
+              <td>Information System</td>
+              <td>4</td>
+              <td>85</td>
+              <td id="s4">5</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+            <tr class="course-row" data-description="Learn how data is sent between computers through communication networks.">
+              <td>DC101</td>
+              <td>Data Communication</td>
+              <td>Information Technology</td>
+              <td>3</td>
+              <td>40</td>
+              <td id="s5">15</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+            <tr class="course-row" data-description="Learn how to organize, store, and retrieve information using databases.">
+              <td>DB101</td>
+              <td>DataBase</td>
+              <td>Information System</td>
+              <td>3</td>
+              <td>100</td>
+              <td id="s6">30</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+            <tr class="course-row" data-description="Practice programming concepts and build programs using another language.">
+              <td>PL101</td>
+              <td>Programming Language 2</td>
+              <td>Computer Science</td>
+              <td>3</td>
+              <td>40</td>
+              <td id="s7">10</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+            <tr class="course-row" data-description="Study logic, sets, relations, and mathematics used in computer science.">
+              <td>DM101</td>
+              <td>Discrete Math</td>
+              <td>Computer Science</td>
+              <td>3</td>
+              <td>70</td>
+              <td id="s8">5</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+            <tr class="course-row" data-description="Learn statistics and probability methods for understanding and describing data.">
+              <td>SAP101</td>
+              <td>Statistics and Probabilities</td>
+              <td>Artificial Intelligence</td>
+              <td>3</td>
+              <td>80</td>
+              <td id="s9">10</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+            <tr class="course-row" data-description="Discuss professional responsibility, ethics, and conduct in information systems.">
+              <td>PE101</td>
+              <td>Professional Ethics</td>
+              <td>Information System</td>
+              <td>2</td>
+              <td>90</td>
+              <td id="s10">5</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+            <tr class="course-row" data-description="Study optimization methods used to find the best solution to a problem.">
+              <td>CO101</td>
+              <td>Convex Optimization Theory</td>
+              <td>Artificial Intelligence</td>
+              <td>3</td>
+              <td>60</td>
+              <td id="s11">10</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+            <tr class="course-row" data-description="Learn how information systems support organizations and business processes.">
+              <td>IS101</td>
+              <td>Fundmentals of Information System</td>
+              <td>Information System</td>
+              <td>2</td>
+              <td>100</td>
+              <td id="s12">30</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+            <tr class="course-row" data-description="Study how computers learn patterns from data and make predictions.">
+              <td>ML101</td>
+              <td>Machine learning</td>
+              <td>Artificial Intelligence</td>
+              <td>3</td>
+              <td>70</td>
+              <td id="s13">20</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+            <tr class="course-row" data-description="Explore digital media such as images, sound, and video.">
+              <td>ML201</td>
+              <td>Multimedia</td>
+              <td>Software Engineering</td>
+              <td>3</td>
+              <td>80</td>
+              <td id="s14">20</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+            <tr class="course-row" data-description="Learn how an operating system manages programs, memory, files, and devices.">
+              <td>OS101</td>
+              <td>Operating System</td>
+              <td>Information Technology</td>
+              <td>3</td>
+              <td>40</td>
+              <td id="s15">20</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+            <tr class="course-row" data-description="Explore ways to store and analyze very large amounts of data.">
+              <td>BD101</td>
+              <td>Big Data</td>
+              <td>Artificial Intelligence</td>
+              <td>4</td>
+              <td>90</td>
+              <td id="s16">45</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+            <tr class="course-row" data-description="Study computer networks, communication, and connected devices.">
+              <td>NE101</td>
+              <td>Networks</td>
+              <td>Information Technology</td>
+              <td>3</td>
+              <td>80</td>
+              <td id="s17">10</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+            <tr class="course-row" data-description="Learn how to prepare, examine, and interpret data to find useful information.">
+              <td>DA101</td>
+              <td>Data analysis</td>
+              <td>Software Engineering</td>
+              <td>3</td>
+              <td>100</td>
+              <td id="s18">75</td>
+              <td><button onclick="showCourse(this)">Details</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <aside class="details" id="details">
+      <p class="eyebrow">COURSE DETAILS</p>
+      <span class="course-code" id="detailCode">CS101</span>
+      <h2 id="detailName">Intro to Programming</h2>
+      <div class="description"><h3>Description</h3><p id="detailDescription">Learn basic programming, problem solving, and how to write simple computer programs.</p></div>
+      <div class="facts">
+        <p><span>Department</span><strong id="detailDepartment">Computer Science</strong></p>
+        <p><span>Credit Hours</span><strong id="detailCredits">3</strong></p>
+        <p><span>Course Capacity</span><strong id="detailCapacity">40</strong></p>
+        <p><span>Seats Available</span><strong id="detailSeats">15</strong></p>
+      </div>
+      <button class="register-button" onclick="registerCourse()">Register for Course</button>
+      <p id="message" class="message">Choose a course from the list.</p>
+    </aside>
+  </main>
+  <script>
+    let selectedSeats = 15;
+    let selectedSeatId = "s1";
+
+    function showCourse(button) {
+      let row = button.parentElement.parentElement;
+      document.getElementById("detailCode").textContent = row.cells[0].textContent;
+      document.getElementById("detailName").textContent = row.cells[1].textContent;
+      document.getElementById("detailDepartment").textContent = row.cells[2].textContent;
+      document.getElementById("detailCredits").textContent = row.cells[3].textContent;
+      document.getElementById("detailCapacity").textContent = row.cells[4].textContent;
+      selectedSeats = Number(row.cells[5].textContent);
+      selectedSeatId = row.cells[5].id;
+      document.getElementById("detailSeats").textContent = selectedSeats;
+      document.getElementById("detailDescription").textContent = row.dataset.description;
+      document.getElementById("message").textContent = "";
+    }
+
+    function filterCourses() {
+      let word = document.getElementById("search").value.toLowerCase();
+      let department = document.getElementById("department").value;
+      let rows = document.getElementsByClassName("course-row");
+      for (let i = 0; i < rows.length; i++) {
+        let sameDepartment = department === "" || rows[i].cells[2].textContent === department;
+        let matchesSearch = rows[i].textContent.toLowerCase().includes(word);
+        rows[i].style.display = sameDepartment && matchesSearch ? "" : "none";
+      }
+    }
+
+    function registerCourse() {
+      if (selectedSeats > 0) {
+        selectedSeats--;
+        document.getElementById(selectedSeatId).textContent = selectedSeats;
+        document.getElementById("detailSeats").textContent = selectedSeats;
+        document.getElementById("message").textContent = "Registered successfully!";
+      } else {
+        document.getElementById("message").textContent = "No seats are available.";
+      }
+    }
+  </script>
+</body>
+</html>
