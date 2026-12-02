@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage Students</title>
+  <link rel="stylesheet" href="manage-students.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <h3>Course System</h3>
+    <a href="admin-dashboard.html">Admin Dashboard</a>
+    <a href="course-details.html">Course Details</a>
+    <a href="course-list.html">Course List</a>
+    <a href="my-schedule.html">My Schedule</a>
+    <a href="manage-students.html" class="active">Manage Students</a>
+    <a href="student-dashboard.html">Student Dashboard</a>
+    <a href="manage-courses.html">Manage Courses</a>
+  </div>
+
+  <!-- Top Header -->
+  <div class="top">
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <div class="title">
+      <h1>Manage Students</h1>
+      <p>View, edit, and track student records and course registrations</p>
+    </div>
+    <button class="btn-dark" onclick="openEditForm()">Add Student</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="box">
+      <!-- Search + Filter -->
+      <div class="tools">
+        <input id="search" placeholder="Search by student name, ID, or email..." oninput="showStudents()">
+        <select id="filter" onchange="showStudents()">
+          <option value="">All Departments</option>
+          <option>Computer Science</option>
+          <option>Artificial Intelligence</option>
+          <option>Information Technology</option>
+          <option>Information System</option>
+          <option>Software Engineering</option>
+        </select>
+      </div>
+
+      <!-- Students Table -->
+      <table>
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Level</th>
+            <th>GPA</th>
+            <th>Registered Courses</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 1. View Student Details & Registrations Dialog -->
+  <dialog id="detailsDlg" class="wide-dlg">
+    <div class="dlg-header">
+      <h2 id="detName">Student Details</h2>
+      <span id="detBadge" class="badge">Active</span>
+    </div>
+
+    <div class="info-grid">
+      <div><strong>Student ID:</strong> <span id="detId"></span></div>
+      <div><strong>Email:</strong> <span id="detEmail"></span></div>
+      <div><strong>Phone:</strong> <span id="detPhone"></span></div>
+      <div><strong>Department:</strong> <span id="detDept"></span></div>
+      <div><strong>Academic Level:</strong> <span id="detLevel"></span></div>
+      <div><strong>Cumulative GPA:</strong> <span id="detGpa"></span></div>
+    </div>
+
+    <hr class="divider">
+
+    <h3>Registered Courses (<span id="regCount">0</span>)</h3>
+    <div class="reg-table-wrap">
+      <table class="mini-table">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Course Name</th>
+            <th>Credits</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="regTbody"></tbody>
+      </table>
+    </div>
+
+    <div class="form-btns">
+      <button type="button" class="btn-dark" onclick="detailsDlg.close()">Close</button>
+    </div>
+  </dialog>
+
+  <!-- 2. Add / Edit Student Information Dialog -->
+  <dialog id="editDlg">
+    <form onsubmit="saveStudent(event)">
+      <h2 id="formTitle">Edit Student Information</h2>
+      <label>Student ID <input id="stuId" required></label>
+      <label>Full Name <input id="stuName" required></label>
+      <label>Email <input id="stuEmail" type="email" required></label>
+      <label>Phone <input id="stuPhone" required></label>
+      <label>Department
+        <select id="stuDept">
+          <option>Computer Science</option>
+          <option>Artificial Intelligence</option>
+          <option>Information Technology</option>
+          <option>Information System</option>
+          <option>Software Engineering</option>
+        </select>
+      </label>
+      <div class="row-2">
+        <label>Level
+          <select id="stuLevel">
+            <option value="1">Level 1</option>
+            <option value="2">Level 2</option>
+            <option value="3">Level 3</option>
+            <option value="4">Level 4</option>
+          </select>
+        </label>
+        <label>GPA <input id="stuGpa" type="number" step="0.01" min="0" max="4" required></label>
+      </div>
+      <div class="form-btns">
+        <button type="button" onclick="editDlg.close()">Cancel</button>
+        <button class="btn-dark">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    // Sample Student Data with Registered Courses
+    let students = [
+      {
+        id: "212500148",
+        name: "Ahmed Yasser",
+        email: "ahmed.yasser@univ.edu.eg",
+        phone: "01115932901",
+        dept: "Computer Science",
+        level: 2,
+        gpa: 3.65,
+        registrations: [
+          { code: "CS201", name: "Data Structures", credits: 3, status: "Enrolled" },
+          { code: "DB101", name: "DataBase", credits: 3, status: "Enrolled" },
+          { code: "PL101", name: "Programming Language 2", credits: 3, status: "Enrolled" },
+          { code: "DM101", name: "Discrete Math", credits: 3, status: "Enrolled" }
+        ]
+      },
+      {
+        id: "212500192",
+        name: "Sara Mahmoud",
+        email: "sara.mahmoud@univ.edu.eg",
+        phone: "01024587963",
+        dept: "Artificial Intelligence",
+        level: 3,
+        gpa: 3.88,
+        registrations: [
+          { code: "ML101", name: "Machine learning", credits: 3, status: "Enrolled" },
+          { code: "SAP101", name: "Statistics and Probabilities", credits: 3, status: "Enrolled" },
+          { code: "CO101", name: "Convex Optimization Theory", credits: 3, status: "Enrolled" }
+        ]
+      },
+      {
+        id: "212500215",
+        name: "Omar Khaled",
+        email: "omar.khaled@univ.edu.eg",
+        phone: "01236985214",
+        dept: "Information System",
+        level: 2,
+        gpa: 2.95,
+        registrations: [
+          { code: "IS101", name: "Fundmentals of Information System", credits: 2, status: "Enrolled" },
+          { code: "LG150", name: "Logic Design", credits: 4, status: "Enrolled" },
+          { code: "PE101", name: "Professional Ethics", credits: 2, status: "Completed" }
+        ]
+      },
+      {
+        id: "212500304",
+        name: "Nourhan Tarek",
+        email: "nourhan.tarek@univ.edu.eg",
+        phone: "01554789632",
+        dept: "Software Engineering",
+        level: 4,
+        gpa: 3.42,
+        registrations: [
+          { code: "SA110", name: "System Analysis", credits: 2, status: "Completed" },
+          { code: "DA101", name: "Data analysis", credits: 3, status: "Enrolled" },
+          { code: "ML201", name: "Multimedia", credits: 3, status: "Enrolled" }
+        ]
+      },
+      {
+        id: "212500411",
+        name: "Youssef Adel",
+        email: "youssef.adel@univ.edu.eg",
+        phone: "01147852369",
+        dept: "Information Technology",
+        level: 3,
+        gpa: 3.15,
+        registrations: [
+          { code: "NE101", name: "Networks", credits: 3, status: "Enrolled" },
+          { code: "OS101", name: "Operating System", credits: 3, status: "Enrolled" },
+          { code: "DC101", name: "Data Communication", credits: 3, status: "Completed" }
+        ]
+      }
+    ];
+
+    let editIndex = -1;
+    const tbody = document.getElementById("tbody");
+    const detailsDlg = document.getElementById("detailsDlg");
+    const editDlg = document.getElementById("editDlg");
+
+    // Render Students Table (with Search + Department Filter)
+    function showStudents() {
+      const text = document.getElementById("search").value.toLowerCase();
+      const dept = document.getElementById("filter").value;
+      tbody.innerHTML = "";
+      let count = 0;
+
+      students.forEach((s, i) => {
+        const matchText =
+          s.name.toLowerCase().includes(text) ||
+          s.id.toLowerCase().includes(text) ||
+          s.email.toLowerCase().includes(text);
+        const matchDept = dept === "" || s.dept === dept;
+
+        if (!matchText || !matchDept) return;
+        count++;
+
+        const totalCredits = s.registrations.reduce((sum, r) => sum + r.credits, 0);
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${s.id}</strong></td>
+            <td>${s.name}</td>
+            <td>${s.dept}</td>
+            <td>Level ${s.level}</td>
+            <td><span class="gpa-badge ${s.gpa >= 3.5 ? "high" : ""}">${s.gpa.toFixed(2)}</span></td>
+            <td>${s.registrations.length} Courses (${totalCredits} Cr)</td>
+            <td class="actions-cell">
+              <button class="btn-view" onclick="viewStudent(${i})">Details & Courses</button>
+              <button onclick="openEditForm(${i})">Edit</button>
+            </td>
+          </tr>`;
+      });
+
+      if (count === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty">No students found</td></tr>`;
+      }
+    }
+
+    // View Student Details + Registered Courses
+    function viewStudent(i) {
+      const s = students[i];
+      document.getElementById("detName").textContent = s.name;
+      document.getElementById("detId").textContent = s.id;
+      document.getElementById("detEmail").textContent = s.email;
+      document.getElementById("detPhone").textContent = s.phone;
+      document.getElementById("detDept").textContent = s.dept;
+      document.getElementById("detLevel").textContent = "Level " + s.level;
+      document.getElementById("detGpa").textContent = s.gpa.toFixed(2) + " / 4.00";
+      document.getElementById("regCount").textContent = s.registrations.length;
+
+      const regTbody = document.getElementById("regTbody");
+      regTbody.innerHTML = "";
+
+      if (s.registrations.length === 0) {
+        regTbody.innerHTML = `<tr><td colspan="4" class="empty">No courses registered yet</td></tr>`;
+      } else {
+        s.registrations.forEach(r => {
+          regTbody.innerHTML += `
+            <tr>
+              <td>${r.code}</td>
+              <td>${r.name}</td>
+              <td>${r.credits}</td>
+              <td><span class="status-pill ${r.status === "Completed" ? "done" : ""}">${r.status}</span></td>
+            </tr>`;
+        });
+      }
+
+      detailsDlg.showModal();
+    }
+
+    // Open Add or Edit Student Form
+    function openEditForm(i = -1) {
+      editIndex = i;
+      document.getElementById("formTitle").textContent = i === -1 ? "Add New Student" : "Edit Student Information";
+
+      const s = i === -1
+        ? { id: "", name: "", email: "", phone: "", dept: "Computer Science", level: 1, gpa: "" }
+        : students[i];
+
+      document.getElementById("stuId").value = s.id;
+      document.getElementById("stuName").value = s.name;
+      document.getElementById("stuEmail").value = s.email;
+      document.getElementById("stuPhone").value = s.phone;
+      document.getElementById("stuDept").value = s.dept;
+      document.getElementById("stuLevel").value = s.level;
+      document.getElementById("stuGpa").value = s.gpa;
+
+      editDlg.showModal();
+    }
+
+    // Save Added or Edited Student
+    function saveStudent(e) {
+      e.preventDefault();
+      const old = editIndex === -1 ? null : students[editIndex];
+
+      const studentData = {
+        id: document.getElementById("stuId").value.trim(),
+        name: document.getElementById("stuName").value.trim(),
+        email: document.getElementById("stuEmail").value.trim(),
+        phone: document.getElementById("stuPhone").value.trim(),
+        dept: document.getElementById("stuDept").value,
+        level: Number(document.getElementById("stuLevel").value),
+        gpa: Number(document.getElementById("stuGpa").value),
+        registrations: old ? old.registrations : []
+      };
+
+      if (editIndex === -1) {
+        students.push(studentData);
+      } else {
+        students[editIndex] = studentData;
+      }
+
+      editDlg.close();
+      showStudents();
+    }
+
+    // Toggle Sidebar
+    function toggleMenu() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    // Close Sidebar when clicking outside
+    document.addEventListener("click", function (e) {
+      const sidebar = document.getElementById("sidebar");
+      const clickedInside = sidebar.contains(e.target);
+      const clickedMenuBtn = e.target.closest(".menu-btn");
+
+      if (!clickedInside && !clickedMenuBtn) {
+        sidebar.classList.remove("open");
+      }
+    });
+
+    showStudents();
+  </script>
+</body>
+</html>
