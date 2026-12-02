@@ -10,7 +10,7 @@ body {
   color: #1e293b;
 }
 
-/* ========== الهيدر الكحلي نفس الصورة ========== */
+
 .top-header {
   background-color: #021b54;
   color: #ffffff;
@@ -55,7 +55,7 @@ body {
   font-weight: 600;
 }
 
-/* ========== السايد بار على الشمال ========== */
+
 .sidebar {
   position: fixed;
   top: 0;
@@ -116,7 +116,7 @@ body {
   font-weight: 600;
 }
 
-/* ========== المحتوى والكروت ========== */
+
 .container {
   padding: 26px 36px;
 }
@@ -147,7 +147,7 @@ body {
   color: #021b54;
 }
 
-/* ========== شريط البحث والفلتر ========== */
+
 .filter-bar {
   display: flex;
   gap: 12px;
@@ -174,7 +174,7 @@ body {
   outline: none;
 }
 
-/* ========== الجدول والأزرار نفس الصورة ========== */
+
 .section-title {
   font-size: 16px;
   color: #021b54;
