@@ -14,7 +14,7 @@
     <a href="course-list.html">Course List</a>
     <a href="my-schedule.html">My Schedule</a>
     <a href="manage-students.html">Manage Students</a>
-    <a href="student-dashboard.html" class="active" >Student Dashboard</a>
+    <a href="student-dashboard.html" class="active">Student Dashboard</a>
     <a href="manage-courses.html">Manage Courses</a>
   </div>
 
@@ -25,7 +25,7 @@
       <p>Student Course Registration System</p>
     </div>
     <div class="student-badge">
-      ID: <strong id="studentId">20250142</strong>
+      ID: <strong id="studentId"></strong>
     </div>
   </div>
 
@@ -76,10 +76,14 @@
   </div>
 
   <script>
-    const defaultStudent = {
-      name: "Maram Anwar",
-      id: "2025111"
-    };
+    // Get the logged-in student (go back to login if nobody is logged in)
+    const user = JSON.parse(localStorage.getItem("currentUser"));
+
+    if (!user) {
+      window.location.href = "registration.html";
+    }
+
+    const student = user || { firstName: "Student", lastName: "", code: "" };
 
     const defaultCourses = [
       { code: "CS101", name: "Intro to Programming", credits: 3 },
@@ -88,27 +92,28 @@
       { code: "LG150", name: "Logic Design", credits: 4 }
     ];
 
-    const student = JSON.parse(localStorage.getItem("currentStudent")) || defaultStudent;
     const courses = JSON.parse(localStorage.getItem("registeredCourses")) || defaultCourses;
 
-    document.getElementById("welcomeMessage").textContent = "Welcome back, " + student.name;
-    document.getElementById("studentId").textContent = student.id;
+    // Show student info
+    document.getElementById("welcomeMessage").textContent = "Welcome back, " + student.firstName;
+    document.getElementById("studentId").textContent = student.code;
     document.getElementById("totalCourses").textContent = courses.length;
 
+    // Total credit hours
     let totalCredits = 0;
     for (let i = 0; i < courses.length; i++) {
       totalCredits += courses[i].credits;
     }
     document.getElementById("totalCredits").textContent = totalCredits;
 
+    // Registered courses table
     const tbody = document.getElementById("tbody");
     tbody.innerHTML = "";
 
     if (courses.length === 0) {
-      tbody.innerHTML = 
-      '<tr> <td colspan="4" class="empty">No registered courses</td> </tr>';
-    } 
-    else {
+      tbody.innerHTML =
+        '<tr><td colspan="4" class="empty">No registered courses</td></tr>';
+    } else {
       for (let i = 0; i < courses.length; i++) {
         const c = courses[i];
         tbody.innerHTML += `
@@ -121,10 +126,12 @@
       }
     }
 
+    // Open / close the sidebar
     function toggleMenu() {
       document.getElementById("sidebar").classList.toggle("open");
     }
 
+    // Close the sidebar when clicking outside it
     document.addEventListener("click", function (e) {
       const sidebar = document.getElementById("sidebar");
       const clickedInside = sidebar.contains(e.target);
