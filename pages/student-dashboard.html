@@ -81,8 +81,6 @@
     let totalCredits = 0;
     myCourses.forEach(c => totalCredits += c.credits);
 
-    document.getElementById("welcomeMessage").textContent = "Welcome, " + studentName;
-    document.getElementById("studentId").textContent = studentCode;
     document.getElementById("totalCourses").textContent = myCourses.length;
     document.getElementById("totalCredits").textContent = totalCredits;
 

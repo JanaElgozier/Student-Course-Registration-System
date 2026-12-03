@@ -47,7 +47,7 @@
       <div class="facts">
         <p><span>Department</span><strong id="detailDepartment"></strong></p>
         <p><span>Credit Hours</span><strong id="detailCredits"></strong></p>
-        <p><span>Instructor</span><strong>Dr. ______</strong></p>
+        <p><span>Instructor</span><strong id="detailDoctor"></strong></p>
         <p><span>Schedule</span><strong id="detailSchedule"></strong></p>
         <p><span>Course Capacity</span><strong id="detailCapacity"></strong></p>
         <p><span>Seats Available</span><strong id="detailSeats"></strong></p>
@@ -60,32 +60,32 @@
 
   <script>
     // code: [name, department, credits, capacity, available seats, schedule, description]
+// code: [name, department, credits, capacity, available seats, doctor, schedule, description]
     const courses = {
-      CS101:  ["Intro to Programming", "Computer Science", 3, 40, 15, "Sun 8:00-10:00, Thu 8:00-10:00", "Learn basic programming, problem solving, and how to write simple computer programs."],
-      CS201:  ["Data Structures", "Computer Science", 3, 50, 20, "Sat 8:00-10:00, Tue 12:00-2:00", "Study data structures such as lists, stacks, queues, and trees."],
-      SA110:  ["System Analysis", "Software Engineering", 2, 50, 25, "Tue 2:00-4:00, Thu 10:00-12:00", "Learn how to analyze user needs and plan the features of an information system."],
-      LG150:  ["Logic Design", "Information System", 4, 85, 5, "Mon 10:00-12:00, Wed 8:00-10:00", "Study logic gates, Boolean algebra, and the design of digital circuits."],
-      DC101:  ["Data Communication", "Information Technology", 3, 40, 15, "Wed 10:00-12:00, Thu 2:00-4:00", "Learn how data is sent between computers through communication networks."],
-      DB101:  ["DataBase", "Information System", 3, 100, 30, "Tue 8:00-10:00, Wed 2:00-4:00", "Learn how to organize, store, and retrieve information using databases."],
-      PL101:  ["Programming Language 2", "Computer Science", 3, 40, 10, "Mon 2:00-4:00, Wed 12:00-2:00", "Practice programming concepts and build programs using another language."],
-      DM101:  ["Discrete Math", "Computer Science", 3, 70, 5, "Sun 10:00-12:00", "Study logic, sets, relations, and mathematics used in computer science."],
-      SAP101: ["Statistics and Probabilities", "Artificial Intelligence", 3, 80, 10, "Sun 12:00-2:00", "Learn statistics and probability methods for understanding and describing data."],
-      PE101:  ["Professional Ethics", "Information System", 2, 90, 5, "Sat 10:00-12:00", "Discuss professional responsibility, ethics, and conduct in information systems."],
-      CO101:  ["Convex Optimization Theory", "Artificial Intelligence", 3, 60, 10, "Sun 2:00-4:00", "Study optimization methods used to find the best solution to a problem."],
-      IS101:  ["Fundamentals of Information System", "Information System", 2, 100, 30, "Sat 12:00-2:00", "Learn how information systems support organizations and business processes."],
-      ML101:  ["Machine learning", "Artificial Intelligence", 3, 70, 20, "Mon 8:00-10:00", "Study how computers learn patterns from data and make predictions."],
-      ML201:  ["Multimedia", "Software Engineering", 3, 80, 20, "Sat 2:00-4:00", "Explore digital media such as images, sound, and video."],
-      OS101:  ["Operating System", "Information Technology", 3, 40, 20, "Thu 12:00-2:00", "Learn how an operating system manages programs, memory, files, and devices."],
-      BD101:  ["Big Data", "Artificial Intelligence", 4, 90, 45, "Mon 12:00-2:00", "Explore ways to store and analyze very large amounts of data."],
-      NE101:  ["Networks", "Information Technology", 3, 80, 10, "Tue 10:00-12:00", "Study computer networks, communication, and connected devices."],
-      DA101:  ["Data analysis", "Software Engineering", 3, 100, 75, "Sun 8:00-10:00", "Learn how to prepare, examine, and interpret data to find useful information."]
+      CS101:  ["Intro to Programming", "Computer Science", 3, 40, 15, "Dr. Amr", "Sun 8:00-10:00, Thu 8:00-10:00", "Learn basic programming, problem solving, and how to write simple computer programs."],
+      CS201:  ["Data Structures", "Computer Science", 3, 50, 20, "Dr. Salwa", "Sat 8:00-10:00, Tue 12:00-2:00", "Study data structures such as lists, stacks, queues, and trees."],
+      SA110:  ["System Analysis", "Software Engineering", 2, 50, 25, "Dr. Mohamed", "Tue 2:00-4:00, Thu 10:00-12:00", "Learn how to analyze user needs and plan the features of an information system."],
+      LG150:  ["Logic Design", "Information System", 4, 85, 5, "Dr. Mona", "Mon 10:00-12:00, Wed 8:00-10:00", "Study logic gates, Boolean algebra, and the design of digital circuits."],
+      DC101:  ["Data Communication", "Information Technology", 3, 40, 15, "Dr. Mai", "Wed 10:00-12:00, Thu 2:00-4:00", "Learn how data is sent between computers through communication networks."],
+      DB101:  ["DataBase", "Information System", 3, 100, 30, "Dr. Omar", "Tue 8:00-10:00, Wed 2:00-4:00", "Learn how to organize, store, and retrieve information using databases."],
+      PL101:  ["Programming Language 2", "Computer Science", 3, 40, 10, "Dr. Amr", "Mon 2:00-4:00, Wed 12:00-2:00", "Practice programming concepts and build programs using another language."],
+      DM101:  ["Discrete Math", "Computer Science", 3, 70, 5, "Dr. Aya", "Sun 10:00-12:00", "Study logic, sets, relations, and mathematics used in computer science."],
+      SAP101: ["Statistics and Probabilities", "Artificial Intelligence", 3, 80, 10, "Dr. Jana", "Sun 12:00-2:00", "Learn statistics and probability methods for understanding and describing data."],
+      PE101:  ["Professional Ethics", "Information System", 2, 90, 5, "Dr. Basmala", "Sat 10:00-12:00", "Discuss professional responsibility, ethics, and conduct in information systems."],
+      CO101:  ["Convex Optimization Theory", "Artificial Intelligence", 3, 60, 10, "Dr. Ahmed", "Sun 2:00-4:00", "Study optimization methods used to find the best solution to a problem."],
+      IS101:  ["Fundamentals of Information System", "Information System", 2, 100, 30, "Dr. Adham", "Sat 12:00-2:00", "Learn how information systems support organizations and business processes."],
+      ML101:  ["Machine learning", "Artificial Intelligence", 3, 70, 20, "Dr. Osama", "Mon 8:00-10:00", "Study how computers learn patterns from data and make predictions."],
+      ML201:  ["Multimedia", "Software Engineering", 3, 80, 20, "Dr. Maram", "Sat 2:00-4:00", "Explore digital media such as images, sound, and video."],
+      OS101:  ["Operating System", "Information Technology", 3, 40, 20, "Dr. Abdullah", "Thu 12:00-2:00", "Learn how an operating system manages programs, memory, files, and devices."],
+      BD101:  ["Big Data", "Artificial Intelligence", 4, 90, 45, "Dr. Bassant", "Mon 12:00-2:00", "Explore ways to store and analyze very large amounts of data."],
+      NE101:  ["Networks", "Information Technology", 3, 80, 10, "Dr. Sarah", "Tue 10:00-12:00", "Study computer networks, communication, and connected devices."],
+      DA101:  ["Data analysis", "Software Engineering", 3, 100, 75, "Dr. Rana", "Sun 8:00-10:00", "Learn how to prepare, examine, and interpret data to find useful information."]
     };
 
-    // Which course? It comes from the link: course-details.html?code=CS101
     let code = new URLSearchParams(location.search).get("code");
     if (!courses[code]) code = "CS101";
 
-    let [name, dept, credits, capacity, seats, schedule, description] = courses[code];
+    let [name, dept, credits, capacity, seats, doctor, schedule, description] = courses[code];
 
     function showCourse() {
       document.getElementById("detailCode").textContent = code;
@@ -93,6 +93,7 @@
       document.getElementById("detailDescription").textContent = description;
       document.getElementById("detailDepartment").textContent = dept;
       document.getElementById("detailCredits").textContent = credits;
+      document.getElementById("detailDoctor").textContent = doctor;
       document.getElementById("detailSchedule").textContent = schedule;
       document.getElementById("detailCapacity").textContent = capacity;
       document.getElementById("detailSeats").textContent = seats;
