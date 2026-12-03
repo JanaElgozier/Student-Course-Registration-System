@@ -1,0 +1,111 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #24334a;
+    background: #f3f5f8;
+    text-transform: capitalize;
+}
+div {
+    padding: 35px 7%;
+    font-weight: bold;
+    font-style: italic;
+    text-transform: capitalize;
+    text-indent: 10px;
+    color: #fff7f7 ;
+    background-color: #18095dde;
+}
+.head {
+    padding-left: 20px;
+    color:#022458
+}
+.course h2 {
+    display: block;
+    margin: 20px 0 0 0;
+}
+main {
+    display: grid;
+    margin: auto;
+    grid-template-columns: repeat(3 , auto);
+    gap: 50px 30px;
+    grid-template-rows: repeat(2 , auto); 
+    grid-area: main;
+    padding: 20px;
+}
+.card {
+    background: #6188d045 ;
+    color: #0c2167e2;
+    box-shadow: 3px 3px 6px 2px #6188d0;
+    display: block;
+    line-height: 2;
+    border-radius: 12px;
+    padding: 20px;
+    margin: auto;
+    width: 90%;
+    height: 100%;
+    transition: all 0.3s 4ms linear ;
+}
+.card:hover {
+    background: #6188d0a3;
+    color: #fff7f79e;
+    box-shadow: 3px 3px 6px 2px #6188d0;
+    padding: 15px;
+}
+.card h2 {
+    color: var(--htw);
+    margin: 3px 40px 0 15px;
+    font-size: 20px;
+    display: inline-flex;
+}
+.card p {
+    text-align: left;
+    /* vertical-align: top; */
+    font-size: 14px;
+    display: inline-flex;
+}
+.card h3 {
+    margin-left: 15px;
+    font-size: 14px;
+    color: var(--hth);
+}
+.card footer {
+    text-align: right;
+    margin-top: 10px;
+}
+.card button {
+    background: #3974ac;
+    color: #fff7f7;
+    margin: 0 20px 30px 0;
+    padding: 5px;
+    cursor: pointer;
+    box-shadow: 1px 1px 3px #6188d0;
+    border-radius: 4px;
+    border: 0;
+}
+.card button:hover {
+    background: #285982;
+}
+table {
+    background: #b3caf645 ;
+    width: 90%;
+    height: 50%;
+    min-height: 500px;
+    margin: 30px auto;
+    overflow: hidden;
+    border: 2px solid ;
+}
+td {
+    border: 2px solid  ;
+    padding: 10px;
+    text-align: center;
+    font-size: 18px;
+}
+th {
+    border: 2px solid  ;
+    padding: 12px;
+    text-align: center;
+    font-size: 20px;
+    /* width: 20%; */
+}
