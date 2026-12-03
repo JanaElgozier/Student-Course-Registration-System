@@ -1,227 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>My Courses & Schedule</title>
-        <link rel="stylesheet" href="my-schedule.css">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Schedule</title>
+  <link rel="stylesheet" href="my-schedule.css">
+</head>
+<body>
 
-    </head>
-    <body>
-        <div>
-            <h1>My Courses & Schedule</h1>
-            <h3>Review your registered courses, drop classes, and view your weekly schedule.</h3>
-        </div>
-        <section class="course">
-            <h2 class="head"><b> My Courses : </b></h2>
-            <main>
-                <article class="card">
-                    <h2><b>Data Structures</b></h2>
-                    <p class="code">cs201</p>
-                    <h3><b> department:</b> computer science</h3>
-                    <h3><b> Credit Hours:</b>3</h3>
-                    <h3><b> Capacity:</b>50</h3>
-                    <h3><b> Available Seats:</b>20</h3>
-                    <h3><b> Instructor:</b> dr. ____ </h3>
-                    <footer>
-                        <button>Drop</button>
-                    </footer>
-                </article>
-                <article class="card">
-                    <h2><b>System Analysis</b></h2>
-                    <p class="code">SA110</p>
-                    <h3><b> department:</b> Software Engineering</h3>
-                    <h3><b> Credit Hours:</b>2</h3>
-                    <h3><b> Capacity:</b>50</h3>
-                    <h3><b> Available Seats:</b>25</h3>
-                    <h3><b> Instructor:</b> dr. ____ </h3>
-                    <footer>
-                        <button>Drop</button>
-                    </footer>
-                </article>
-                <article class="card">
-                    <h2><b>Logic Design</b></h2>
-                    <p class="code">LG150</p>
-                    <h3><b> department:</b> Information System</h3>
-                    <h3><b> Credit Hours:</b>4</h3>
-                    <h3><b> Capacity:</b>85</h3>
-                    <h3><b> Available Seats:</b>85</h3>
-                    <h3><b> Instructor:</b> dr. ____ </h3>
-                    <footer>
-                        <button>Drop</button>
-                    </footer>
-                </article>
-                <article class="card">
-                    <h2><b>Data Communication</b></h2>
-                    <p class="code">DC101</p>
-                    <h3><b> department:</b> Information Technology</h3>
-                    <h3><b> Credit Hours:</b>3</h3>
-                    <h3><b> Capacity:</b>40</h3>
-                    <h3><b> Available Seats:</b>15</h3>
-                    <h3><b> Instructor:</b> dr. ____ </h3>
-                    <footer>
-                        <button>Drop</button>
-                    </footer>
-                </article>
-                <article class="card">
-                    <h2><b>DataBase</b></h2>
-                    <p class="code">DB101</p>
-                    <h3><b> department:</b> Information System</h3>
-                    <h3><b> Credit Hours:</b>3</h3>
-                    <h3><b> Capacity:</b>100</h3>
-                    <h3><b> Available Seats:</b>30</h3>
-                    <h3><b> Instructor:</b> dr. ____ </h3>
-                    <footer>
-                        <button>Drop</button>
-                    </footer>
-                </article>
-                <article class="card">
-                    <h2><b>Programming Language 2</b></h2>
-                    <p class="code">cs201</p>
-                    <h3><b> department:</b> computer science</h3>
-                    <h3><b> Credit Hours:</b>3</h3>
-                    <h3><b> Capacity:</b>40</h3>
-                    <h3><b> Available Seats:</b>10</h3>
-                    <h3><b> Instructor:</b> dr. ____ </h3>
-                    <footer>
-                        <button>Drop</button>
-                    </footer>
-                </article>
-            </main>
-        </section>
-        <section class="schedule">
-            <h2 class="head"><b> My Schedule : </b></h2>
-            <table>
-                <thead>
-                    <th><b>Day</b></th>
-                    <th><b>Periods</b></th>
-                    <th><b>Courses</b></th>
-                    <th><b>Instructor</b></th>
-                    <th><b>Type</b></th>
-                    <th><b>Place</b></th>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><b>saturday</b></td>
-                        <td>8:00-10:00</td>
-                        <td>Data Structures</td>
-                        <td>Dr. ______</td>
-                        <td>Theory</td>
-                        <td>Room 101</td>
-                    </tr>
-                    <tr>
-                        <td><b>Monday</b></td>
-                        <td>10:00-12:00</td>
-                        <td>logic design</td>
-                        <td>Dr. ______</td>
-                        <td>Practice</td>
-                        <td>Room 12</td>
-                    </tr>
-                    <tr>
-                        <td><b>Monday</b></td>
-                        <td>2:00-4:00</td>
-                        <td>programming language 2</td>
-                        <td>Dr. ______</td>
-                        <td>theory</td>
-                        <td>Room 103</td>
-                    </tr>
-                    <tr>
-                        <td><b>tuesday</b></td>
-                        <td>8:00-10:00</td>
-                        <td>Data base</td>
-                        <td>Dr. ______</td>
-                        <td>Practice</td>
-                        <td>Room 10</td>
-                    </tr>
-                    <tr>
-                        <td><b>tuesday</b></td>
-                        <td>12:00-2:00</td>
-                        <td>Data Structures</td>
-                        <td>Dr. ______</td>
-                        <td>Practice</td>
-                        <td>Room 5</td>
-                    </tr>
-                    <tr>
-                        <td><b>tuesday</b></td>
-                        <td>2:00-4:00</td>
-                        <td>system analysis</td>
-                        <td>Dr. ______</td>
-                        <td>Practice</td>
-                        <td>Room 4</td>
-                    </tr>
-                    <tr>
-                        <td><b>wednesday</b></td>
-                        <td>8:00-10:00</td>
-                        <td>logic design</td>
-                        <td>Dr. ______</td>
-                        <td>Theory</td>
-                        <td>Room 101</td>
-                    </tr>
-                    <tr>
-                        <td><b>wednesday</b></td>
-                        <td>10:00-12:00</td>
-                        <td>data communication</td>
-                        <td>Dr. ______</td>
-                        <td>Theory</td>
-                        <td>Room 110</td>
-                    </tr>
-                    <tr>
-                        <td><b>wednesday</b></td>
-                        <td>12:00-2:00</td>
-                        <td>programming language 2</td>
-                        <td>Dr. ______</td>
-                        <td>Practice</td>
-                        <td>Room 11</td>
-                    </tr>
-                    <tr>
-                        <td><b>wednesday</b></td>
-                        <td>2:00-4:00</td>
-                        <td>data base</td>
-                        <td>Dr. ______</td>
-                        <td>Theory</td>
-                        <td>Room 105</td>
-                    </tr>
-                    <tr>
-                        <td><b>thursday</b></td>
-                        <td>10:00-12:00</td>
-                        <td>system analysis</td>
-                        <td>Dr. ______</td>
-                        <td>Theory</td>
-                        <td>Room 101</td>
-                    </tr>
-                    <tr>
-                        <td><b>thursday</b></td>
-                        <td>2:00-4:00</td>
-                        <td>data communication</td>
-                        <td>Dr. ______</td>
-                        <td>Practice</td>
-                        <td>Room 3</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-    </body>
-    <script>
-        const dropButtons = document.querySelectorAll(".card button");
-        dropButtons.forEach((button) => {
-            button.addEventListener("click", () => {
-            const card = button.closest(".card");
-            const courseName = card.querySelector("h2").textContent.trim();
-            const isConfirmed = confirm(
-                `Are you sure you want to drop "${courseName}"?`
-            );
-            if (!isConfirmed) {
-                return;
-            }
-            card.remove();
-            const scheduleRows = document.querySelectorAll("section.schedule tbody tr");
-            scheduleRows.forEach((row) => {
-            const rowCourseName = row.children[2].textContent.trim();
-            if (rowCourseName.toLowerCase() === courseName.toLowerCase()) {
-                row.remove();
-                }
-            });
-        });
-        });
-    </script>
+<div class="sidebar" id="sidebar">
+  <h3>Course System</h3>
+  <a href="admin-dashboard.html">Admin Dashboard</a>
+  <a href="course-details.html">Course Details</a>
+  <a href="course-list.html">Course List</a>
+  <a href="my-schedule.html" class="active">My Schedule</a>
+  <a href="manage-students.html">Manage Students</a>
+  <a href="student-dashboard.html">Student Dashboard</a>
+  <a href="manage-courses.html">Manage Courses</a>
+</div>
+
+<div class="top">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <div class="title">
+    <h1>My Schedule</h1>
+    <p>Your weekly schedule</p>
+  </div>
+  <div class="auth-links">
+    <a href="../index.html" class="btn-login">Login</a>
+    <a href="register.html" class="btn-register">Register</a>
+  </div>
+</div>
+
+<div class="main">
+  <div class="box">
+    <table id="timetable"></table>
+  </div>
+</div>
+
+<script>
+  const days = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"];
+  const periods = ["8:00 - 10:00", "10:00 - 12:00", "12:00 - 2:00", "2:00 - 4:00"];
+
+  // Each lecture: day, period (same text as in the list above), course info
+const lectures = [
+  { day: "Saturday",  period: "8:00 - 10:00",  course: "Data Structures",        doctor: "Dr. Salwa", floor: 1 },
+  { day: "Monday",    period: "10:00 - 12:00", course: "Logic Design",           doctor: "Dr. Mona", floor: 2 },
+  { day: "Monday",    period: "2:00 - 4:00",   course: "Programming Language 2", doctor: "Dr. Amr", floor: 1 },
+  { day: "Tuesday",   period: "8:00 - 10:00",  course: "Database",               doctor: "Dr. Omar", floor: 3 },
+  { day: "Tuesday",   period: "12:00 - 2:00",  course: "Data Structures",        doctor: "Dr. Salwa", floor: 2 },
+  { day: "Tuesday",   period: "2:00 - 4:00",   course: "System Analysis",        doctor: "Dr. Mohamed", floor: 1 },
+  { day: "Wednesday", period: "8:00 - 10:00",  course: "Logic Design",           doctor: "Dr. Mona", floor: 1 },
+  { day: "Wednesday", period: "10:00 - 12:00", course: "Data Communication",     doctor: "Dr. Aya", floor: 3 },
+  { day: "Wednesday", period: "12:00 - 2:00",  course: "Programming Language 2", doctor: "Dr. Amr", floor: 2 },
+  { day: "Wednesday", period: "2:00 - 4:00",   course: "Database",               doctor: "Dr. Omar", floor: 2 },
+  { day: "Thursday",  period: "10:00 - 12:00", course: "System Analysis",        doctor: "Dr. Mohamed", floor: 1 },
+  { day: "Thursday",  period: "2:00 - 4:00",   course: "Data Communication",     doctor: "Dr. Aya", floor: 3 }
+];
+
+  // Build the table: periods on top, days on the side
+  let html = "<thead><tr><th class='corner'>Day / Time</th>";
+  periods.forEach(p => html += `<th>${p}</th>`);
+  html += "</tr></thead><tbody>";
+
+  days.forEach(day => {
+    html += `<tr><th class="day">${day}</th>`;
+
+    periods.forEach(period => {
+      const l = lectures.find(x => x.day === day && x.period === period);
+
+      if (l) {
+  html += `
+    <td>
+      <div class="lecture">
+        <h4>${l.course}</h4>
+        <p>${l.doctor}</p>
+        <p>Floor ${l.floor}</p>
+      </div>
+    </td>`;
+}
+       else {
+        html += `<td class="free">-</td>`;
+      }
+    });
+
+    html += "</tr>";
+  });
+
+  html += "</tbody>";
+  document.getElementById("timetable").innerHTML = html;
+
+  // Open / close the sidebar
+  function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("open");
+  }
+
+  // Close the sidebar when clicking outside it
+  document.addEventListener("click", function (e) {
+    const sidebar = document.getElementById("sidebar");
+    const clickedInside = sidebar.contains(e.target);
+    const clickedMenuBtn = e.target.closest(".menu-btn");
+
+    if (!clickedInside && !clickedMenuBtn) {
+      sidebar.classList.remove("open");
+    }
+  });
+</script>
+</body>
 </html>
