@@ -10,27 +10,27 @@
 
 <div class="sidebar" id="sidebar">
   <h3>Course System</h3>
-  <a href="admin-dashboard.html">Admin Dashboard</a>
-  <a href="course-details.html">Course Details</a>
-  <a href="course-list.html">Course List</a>
-  <a href="my-schedule.html" class="active">My Schedule</a>
-  <a href="manage-students.html">Manage Students</a>
+
+  <p class="group">Student</p>
   <a href="student-dashboard.html">Student Dashboard</a>
+  <a href="course-list.html">Course List</a>
+  <a href="course-details.html">Course Details</a>
+  <a href="my-schedule.html" class="active">My Schedule</a>
+
+  <p class="group">Administrator</p>
+  <a href="admin-dashboard.html">Admin Dashboard</a>
   <a href="manage-courses.html">Manage Courses</a>
+  <a href="manage-students.html">Manage Students</a>
 </div>
 
 <div class="top">
   <button class="menu-btn" onclick="toggleMenu()">☰</button>
   <div class="title">
     <h1>My Schedule</h1>
-    <p>Your weekly schedule</p>
+    <p>Your registered courses and weekly schedule</p>
   </div>
-  <div class="auth-links">
-    <a href="../index.html" class="btn-login">Login</a>
-    <a href="register.html" class="btn-register">Register</a>
-  </div>
+  <a href="../index.html" class="btn-logout">Logout</a>
 </div>
-
 <div class="main">
   <div class="box">
     <table id="timetable"></table>
@@ -41,69 +41,76 @@
   const days = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"];
   const periods = ["8:00 - 10:00", "10:00 - 12:00", "12:00 - 2:00", "2:00 - 4:00"];
 
-  // Each lecture: day, period (same text as in the list above), course info
-const lectures = [
-  { day: "Saturday",  period: "8:00 - 10:00",  course: "Data Structures",        doctor: "Dr. Salwa", floor: 1 },
-  { day: "Monday",    period: "10:00 - 12:00", course: "Logic Design",           doctor: "Dr. Mona", floor: 2 },
-  { day: "Monday",    period: "2:00 - 4:00",   course: "Programming Language 2", doctor: "Dr. Amr", floor: 1 },
-  { day: "Tuesday",   period: "8:00 - 10:00",  course: "Database",               doctor: "Dr. Omar", floor: 3 },
-  { day: "Tuesday",   period: "12:00 - 2:00",  course: "Data Structures",        doctor: "Dr. Salwa", floor: 2 },
-  { day: "Tuesday",   period: "2:00 - 4:00",   course: "System Analysis",        doctor: "Dr. Mohamed", floor: 1 },
-  { day: "Wednesday", period: "8:00 - 10:00",  course: "Logic Design",           doctor: "Dr. Mona", floor: 1 },
-  { day: "Wednesday", period: "10:00 - 12:00", course: "Data Communication",     doctor: "Dr. Aya", floor: 3 },
-  { day: "Wednesday", period: "12:00 - 2:00",  course: "Programming Language 2", doctor: "Dr. Amr", floor: 2 },
-  { day: "Wednesday", period: "2:00 - 4:00",   course: "Database",               doctor: "Dr. Omar", floor: 2 },
-  { day: "Thursday",  period: "10:00 - 12:00", course: "System Analysis",        doctor: "Dr. Mohamed", floor: 1 },
-  { day: "Thursday",  period: "2:00 - 4:00",   course: "Data Communication",     doctor: "Dr. Aya", floor: 3 }
-];
+  // The student's registered lectures
+  let lectures = [
+    { day: "Saturday",  period: "8:00 - 10:00",  course: "Data Structures",        doctor: "Dr. Salwa", floor: 1 },
+    { day: "Monday",    period: "10:00 - 12:00", course: "Logic Design",           doctor: "Dr. Mona", floor: 2 },
+    { day: "Monday",    period: "2:00 - 4:00",   course: "Programming Language 2", doctor: "Dr. Amr", floor: 1 },
+    { day: "Tuesday",   period: "8:00 - 10:00",  course: "DataBase",               doctor: "Dr. Omar", floor: 3 },
+    { day: "Tuesday",   period: "12:00 - 2:00",  course: "Data Structures",        doctor: "Dr. Salwa", floor: 2 },
+    { day: "Tuesday",   period: "2:00 - 4:00",   course: "System Analysis",        doctor: "Dr. Mohamed", floor: 1 },
+    { day: "Wednesday", period: "8:00 - 10:00",  course: "Logic Design",           doctor: "Dr. Mona", floor: 1 },
+    { day: "Wednesday", period: "10:00 - 12:00", course: "Data Communication",     doctor: "Dr. Mai", floor: 3 },
+    { day: "Wednesday", period: "12:00 - 2:00",  course: "Programming Language 2", doctor: "Dr. Amr", floor: 2 },
+    { day: "Wednesday", period: "2:00 - 4:00",   course: "DataBase",               doctor: "Dr. Omar", floor: 2 },
+    { day: "Thursday",  period: "10:00 - 12:00", course: "System Analysis",        doctor: "Dr. Mohamed", floor: 1 },
+    { day: "Thursday",  period: "2:00 - 4:00",   course: "Data Communication",     doctor: "Dr. Mai", floor: 3 }
+  ];
 
   // Build the table: periods on top, days on the side
-  let html = "<thead><tr><th class='corner'>Day / Time</th>";
-  periods.forEach(p => html += `<th>${p}</th>`);
-  html += "</tr></thead><tbody>";
+  function drawTable() {
+    let html = "<thead><tr><th class='corner'>Day / Time</th>";
+    periods.forEach(p => html += `<th>${p}</th>`);
+    html += "</tr></thead><tbody>";
 
-  days.forEach(day => {
-    html += `<tr><th class="day">${day}</th>`;
+    days.forEach(day => {
+      html += `<tr><th class="day">${day}</th>`;
 
-    periods.forEach(period => {
-      const l = lectures.find(x => x.day === day && x.period === period);
+      periods.forEach(period => {
+        const l = lectures.find(x => x.day === day && x.period === period);
 
-      if (l) {
-  html += `
-    <td>
-      <div class="lecture">
-        <h4>${l.course}</h4>
-        <p>${l.doctor}</p>
-        <p>Floor ${l.floor}</p>
-      </div>
-    </td>`;
-}
-       else {
-        html += `<td class="free">-</td>`;
-      }
+        if (l) {
+          html += `
+            <td>
+              <div class="lecture">
+                <h4>${l.course}</h4>
+                <p>${l.doctor}</p>
+                <p>Floor ${l.floor}</p>
+                <button onclick="dropCourse('${l.course}')">Drop</button>
+              </div>
+            </td>`;
+        } else {
+          html += `<td class="free">-</td>`;
+        }
+      });
+
+      html += "</tr>";
     });
 
-    html += "</tr>";
-  });
+    document.getElementById("timetable").innerHTML = html + "</tbody>";
+  }
 
-  html += "</tbody>";
-  document.getElementById("timetable").innerHTML = html;
+  // Drop a course: remove all its lectures from the table
+  function dropCourse(course) {
+    if (confirm('Are you sure you want to drop "' + course + '"?')) {
+      lectures = lectures.filter(l => l.course !== course);
+      drawTable();
+    }
+  }
 
   // Open / close the sidebar
   function toggleMenu() {
     document.getElementById("sidebar").classList.toggle("open");
   }
 
-  // Close the sidebar when clicking outside it
   document.addEventListener("click", function (e) {
     const sidebar = document.getElementById("sidebar");
-    const clickedInside = sidebar.contains(e.target);
-    const clickedMenuBtn = e.target.closest(".menu-btn");
-
-    if (!clickedInside && !clickedMenuBtn) {
+    if (!sidebar.contains(e.target) && !e.target.closest(".menu-btn")) {
       sidebar.classList.remove("open");
     }
   });
+
+  drawTable();
 </script>
 </body>
 </html>

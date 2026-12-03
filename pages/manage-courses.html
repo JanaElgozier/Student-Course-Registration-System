@@ -10,50 +10,51 @@
 
 <div class="sidebar" id="sidebar">
   <h3>Course System</h3>
-  <a href="admin-dashboard.html">Admin Dashboard</a>
-  <a href="course-details.html">Course Details</a>
-  <a href="course-list.html">Course List</a>
-  <a href="my-schedule.html">My Schedule</a>
-  <a href="manage-students.html">Manage Students</a>
+
+  <p class="group">Student</p>
   <a href="student-dashboard.html">Student Dashboard</a>
+  <a href="course-list.html">Course List</a>
+  <a href="course-details.html">Course Details</a>
+  <a href="my-schedule.html">My Schedule</a>
+
+  <p class="group">Administrator</p>
+  <a href="admin-dashboard.html">Admin Dashboard</a>
   <a href="manage-courses.html" class="active">Manage Courses</a>
+  <a href="manage-students.html">Manage Students</a>
 </div>
 
-  <div class="top">
+<div class="top">
   <button class="menu-btn" onclick="toggleMenu()">☰</button>
   <div class="title">
     <h1>Manage Courses</h1>
     <p>View and manage all courses</p>
   </div>
-  <div class="auth-links">
-    <a href="index.html" class="btn-login">Login</a>
-    <a href="registration.html" class="btn-register">Register</a>
-  </div>
+  <a href="../index.html" class="btn-logout">Logout</a>
 </div>
 
 <div class="main">
-
   <div class="box">
 
     <div class="tools">
-    <input id="search" placeholder="Search by course name or code..." oninput="showCourses()">
-    <select id="filter" onchange="showCourses()">
-      <option value="">All Departments</option>
-      <option>Computer Science</option>
-      <option>Artificial Intelligence</option>
-      <option>Information Technology</option>
-      <option>Information System</option>
-      <option>Software Engineering</option>
-    </select>
-    <button class="btn-add" onclick="openForm()">+ Add Course</button>
-  </div>
+      <input id="search" placeholder="Search by course name or code..." oninput="showCourses()">
+      <select id="filter" onchange="showCourses()">
+        <option value="">All Departments</option>
+        <option>Computer Science</option>
+        <option>Artificial Intelligence</option>
+        <option>Information Technology</option>
+        <option>Information System</option>
+        <option>Software Engineering</option>
+      </select>
+      <button class="btn-add" onclick="openForm()">+ Add Course</button>
+    </div>
 
     <table>
       <thead>
-        <tr><th>Code</th><th>Name</th><th>Department</th><th>Credits</th><th>Capacity</th><th>Available Seats</th><th>Actions</th></tr>
+        <tr><th>Code</th><th>Name</th><th>Department</th><th>Credits</th><th>Instructor</th><th>Capacity</th><th>Available Seats</th><th>Actions</th></tr>
       </thead>
       <tbody id="tbody"></tbody>
     </table>
+
   </div>
 </div>
 
@@ -70,9 +71,10 @@
         <option>Information Technology</option>
         <option>Information System</option>
         <option>Software Engineering</option>
-        </select>
+      </select>
     </label>
     <label>Credit Hours <input id="credits" type="number" min="1" max="6" required></label>
+    <label>Instructor <input id="doctor" required></label>
     <label>Capacity <input id="capacity" type="number" min="1" required></label>
     <div class="form-btns">
       <button type="button" onclick="dlg.close()">Cancel</button>
@@ -82,28 +84,29 @@
 </dialog>
 
 <script>
-  // Sample data (registered = students already registered)
+  // [code, name, department, credits, capacity, registered students]
   let courses = [
-    { code: "CS101", name: "Intro to Programming", dept: "Computer Science", credits: 3, capacity: 40, registered: 25 },
-    { code: "CS201", name: "Data Structures",      dept: "Computer Science", credits: 3, capacity: 50, registered: 30 },
-    { code: "SA110", name: "System Analysis",    dept: "Software Engineering",         credits: 2, capacity: 50, registered: 25 },
-    { code: "LG150", name: "Logic Design",   dept: "Information System",  credits: 4, capacity: 85, registered: 80 },
-    { code: "DC101", name: "Data Communication", dept: "Information Technology", credits: 3, capacity: 40, registered: 25 },
-    { code: "DB101", name: "DataBase", dept: "Information System", credits: 3, capacity: 100, registered: 70 },
-    { code: "PL101", name: "Programming Language 2", dept: "Computer Science", credits: 3, capacity: 40, registered: 30 },
-    { code: "DM101", name: "Discrete Math", dept: "Computer Science", credits: 3, capacity: 70, registered: 65 },
-    { code: "SAP101", name: "Statistics and Probabilities", dept: "Artificial Intelligence", credits: 3, capacity: 80, registered: 70 },
-    { code: "PE101", name: "Professional Ethics", dept: "Information System", credits: 2, capacity: 90, registered: 85 },
-    { code: "CO101", name: "Convex Optimization Theory", dept: "Artificial Intelligence", credits: 3, capacity: 60, registered: 50 },
-    { code: "IS101", name: "Fundmentals of Information System", dept: "Information System", credits: 2, capacity: 100, registered: 70 },
-    { code: "ML101", name: "Machine learning", dept: "Artificial Intelligence", credits: 3, capacity: 70, registered: 50 },
-    { code: "ML201", name: "Multimedia", dept: "Software Engineering", credits: 3, capacity: 80, registered: 60 },
-    { code: "OS101", name: "Operating System", dept: "Information Technology", credits: 3, capacity: 40, registered: 20 },
-    { code: "BD101", name: "Big Data", dept: "Artificial Intelligence", credits: 4, capacity: 90, registered: 45 },
-    { code: "NE101", name: "Networks", dept: "Information Technology", credits: 3, capacity: 80, registered: 70 },
-    { code: "DA101", name: "Data analysis", dept: "Software Engineering", credits: 3, capacity: 100, registered: 25 }
-  ];
-  let editIndex = -1; // -1 = adding new course
+    ["CS101", "Intro to Programming", "Computer Science", 3, 40, 25,"Dr/Amr"],
+    ["CS201", "Data Structures", "Computer Science", 3, 50, 30,"Dr/Salwa"],
+    ["SA110", "System Analysis", "Software Engineering", 2, 50, 25,"Dr/Mohamed"],
+    ["LG150", "Logic Design", "Information System", 4, 85, 80,"Dr/Mona"],
+    ["DC101", "Data Communication", "Information Technology", 3, 40, 25,"Dr/Mai"],
+    ["DB101", "DataBase", "Information System", 3, 100, 70,"Dr/Omar"],
+    ["PL101", "Programming Language 2", "Computer Science", 3, 40, 30,"Dr/Amr"],
+    ["DM101", "Discrete Math", "Computer Science", 3, 70, 65,"Dr/Aya"],
+    ["SAP101", "Statistics and Probabilities", "Artificial Intelligence", 3, 80, 70,"Dr/Jana"],
+    ["PE101", "Professional Ethics", "Information System", 2, 90, 85,"Dr/Basmala"],
+    ["CO101", "Convex Optimization Theory", "Artificial Intelligence", 3, 60, 50,"Dr/Ahmed"],
+    ["IS101", "Fundamentals of Information System", "Information System", 2, 100, 70,"Dr/Adham"],
+    ["ML101", "Machine learning", "Artificial Intelligence", 3, 70, 50,"Dr/Osama"],
+    ["ML201", "Multimedia", "Software Engineering", 3, 80, 60,"Dr/Maram"],
+    ["OS101", "Operating System", "Information Technology", 3, 40, 20,"Dr/Abdullah"],
+    ["BD101", "Big Data", "Artificial Intelligence", 4, 90, 45,"Dr/Bassant"],
+    ["NE101", "Networks", "Information Technology", 3, 80, 70,"Dr/Sarah"],
+    ["DA101", "Data analysis", "Software Engineering", 3, 100, 25,"Dr/Rana"]
+  ].map(c => ({ code: c[0], name: c[1], dept: c[2], credits: c[3], capacity: c[4], registered: c[5], doctor: c[6] }));
+
+  let editIndex = -1; // -1 = adding a new course
 
   const tbody = document.getElementById("tbody");
   const dlg = document.getElementById("dlg");
@@ -128,6 +131,7 @@
           <td>${c.name}</td>
           <td>${c.dept}</td>
           <td>${c.credits}</td>
+          <td>${c.doctor}</td>
           <td>${c.capacity}</td>
           <td><span class="seats ${seats === 0 ? "full" : ""}">${seats === 0 ? "Full" : seats}</span></td>
           <td>
@@ -137,22 +141,19 @@
         </tr>`;
     });
 
-    if (count === 0) tbody.innerHTML = `<tr><td colspan="7" class="empty">No courses found</td></tr>`;
+    if (count === 0) tbody.innerHTML = `<tr><td colspan="8" class="empty">No courses found</td></tr>`;
   }
-//Open sidebar
-  function toggleMenu() {
-  document.getElementById("sidebar").classList.toggle("open");
-}
 
   // Open the form (empty for Add, filled for Edit)
   function openForm(i = -1) {
     editIndex = i;
     document.getElementById("formTitle").textContent = i === -1 ? "Add Course" : "Edit Course";
-    const c = i === -1 ? { code: "", name: "", dept: "Computer Science", credits: "", capacity: "" } : courses[i];
+    const c = i === -1 ? { code: "", name: "", dept: "Computer Science", credits: "", doctor: "", capacity: "" } : courses[i];
     document.getElementById("code").value = c.code;
     document.getElementById("name").value = c.name;
     document.getElementById("dept").value = c.dept;
     document.getElementById("credits").value = c.credits;
+    document.getElementById("doctor").value = c.doctor;
     document.getElementById("capacity").value = c.capacity;
     dlg.showModal();
   }
@@ -160,8 +161,15 @@
   // Save (add new or update existing)
   function saveCourse(e) {
     e.preventDefault();
+    const code = document.getElementById("code").value.trim().toUpperCase();
     const capacity = Number(document.getElementById("capacity").value);
     const old = editIndex === -1 ? null : courses[editIndex];
+
+    // The code must be unique
+    if (courses.some((c, i) => c.code === code && i !== editIndex)) {
+      alert("This course code already exists");
+      return;
+    }
 
     // Capacity can't be less than students already registered
     if (old && capacity < old.registered) {
@@ -170,10 +178,11 @@
     }
 
     const course = {
-      code: document.getElementById("code").value,
-      name: document.getElementById("name").value,
+      code: code,
+      name: document.getElementById("name").value.trim(),
       dept: document.getElementById("dept").value,
       credits: Number(document.getElementById("credits").value),
+      doctor: document.getElementById("doctor").value.trim(),
       capacity: capacity,
       registered: old ? old.registered : 0
     };
@@ -192,16 +201,18 @@
       showCourses();
     }
   }
-  // Close the sidebar when clicking outside it
-document.addEventListener("click", function (e) {
-  const sidebar = document.getElementById("sidebar");
-  const clickedInside = sidebar.contains(e.target);
-  const clickedMenuBtn = e.target.closest(".menu-btn");
 
-  if (!clickedInside && !clickedMenuBtn) {
-    sidebar.classList.remove("open");
+  // Open / close the sidebar
+  function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("open");
   }
-});
+
+  document.addEventListener("click", function (e) {
+    const sidebar = document.getElementById("sidebar");
+    if (!sidebar.contains(e.target) && !e.target.closest(".menu-btn")) {
+      sidebar.classList.remove("open");
+    }
+  });
 
   showCourses();
 </script>

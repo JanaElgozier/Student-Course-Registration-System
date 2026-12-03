@@ -1,174 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin Dashboard</title>
-  <link rel="stylesheet" href="admin-dashboard.css" />
+  <link rel="stylesheet" href="admin-dashboard.css">
 </head>
 <body>
 
-  <!-- Sidebar (بيفتح ويقفل من زرار القائمة) -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-top">
-      <h2>Course System</h2>
-      <button class="close-btn" onclick="toggleSidebar()">✕</button>
-    </div>
-    <nav class="nav-links">
-      <a href="index.html" class="active">Admin Dashboard</a>
-      <a href="course-details.html">Course Details</a>
-      <a href="course-list.html">Course List</a>
-      <a href="my-schedule.html">My Schedule</a>
-      <a href="manage-students.html">Manage Student</a>
-      <a href="student-dashboard.html">Student Dashboard</a>
-      <a href="manage-courses.html">Manage Course</a>
-    </nav>
-  </aside>
+  <div class="sidebar" id="sidebar">
+  <h3>Course System</h3>
 
-  <header class="top-header">
-    <div class="header-left">
-      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
-      <div>
-        <h1>Admin Dashboard</h1>
-        <p>Overview of students, courses, and registrations</p>
+  <p class="group">Student</p>
+  <a href="student-dashboard.html">Student Dashboard</a>
+  <a href="course-list.html">Course List</a>
+  <a href="course-details.html">Course Details</a>
+  <a href="my-schedule.html">My Schedule</a>
+
+  <p class="group">Administrator</p>
+  <a href="admin-dashboard.html" class="active">Admin Dashboard</a>
+  <a href="manage-courses.html">Manage Courses</a>
+  <a href="manage-students.html">Manage Students</a>
+</div>
+
+<div class="top">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <div class="title">
+    <h1>Admin Dashboard</h1>
+    <p>Overview of students, courses, and registrations</p>
+  </div>
+  <a href="../index.html" class="btn-logout">Logout</a>
+</div>
+
+  <div class="main">
+
+    <div class="stats-grid">
+      <div class="card">
+        <p class="label">Total Students</p>
+        <p class="value">5</p>
+      </div>
+      <div class="card">
+        <p class="label">Total Courses</p>
+        <p class="value">18</p>
+      </div>
+      <div class="card">
+        <p class="label">Total Registrations</p>
+        <p class="value">16</p>
+      </div>
+      <div class="card">
+        <p class="label">Available Courses</p>
+        <p class="value">18</p>
       </div>
     </div>
-    <a href="courses.html" class="btn-white">Manage Courses</a>
-  </header>
 
-  
-  <main class="container">
-
-   
-    <section class="stats-grid">
-      <div class="stat-card">
-        <span>Total Students</span>
-        <h2>1,240</h2>
+    <h2 class="section-title">Management</h2>
+    <div class="quick-grid">
+      <div class="card">
+        <h3>Manage Courses</h3>
+        <p>Add, edit, or delete courses and manage their capacity.</p>
+        <a href="manage-courses.html" class="btn-link">Go to Manage Courses</a>
       </div>
-      <div class="stat-card">
-        <span>Total Courses</span>
-        <h2>8</h2>
+      <div class="card">
+        <h3>Manage Students</h3>
+        <p>View student records, edit their information, and see their registrations.</p>
+        <a href="manage-students.html" class="btn-link">Go to Manage Students</a>
       </div>
-      <div class="stat-card">
-        <span>Total Registrations</span>
-        <h2>3,580</h2>
-      </div>
-      <div class="stat-card">
-        <span>Available Courses</span>
-        <h2>8</h2>
-      </div>
-    </section>
-
-   
-    <div class="filter-bar">
-      <input type="text" placeholder="Search by course name or code..." />
-      <select>
-        <option>All Departments</option>
-        <option>Computer Science</option>
-        <option>Software Engineering</option>
-        <option>Information System</option>
-        <option>Information Technology</option>
-      </select>
     </div>
 
-    
-    <h3 class="section-title">Available Courses</h3>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Code</th>
-            <th>Name</th>
-            <th>Department</th>
-            <th>Credits</th>
-            <th>Capacity</th>
-            <th>Available Seats</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>CS101</td>
-            <td>Intro to Programming</td>
-            <td>Computer Science</td>
-            <td>3</td>
-            <td>40</td>
-            <td><span class="seat-pill">15</span></td>
-            <td class="actions">
-              <button class="btn-edit">Edit</button>
-              <button class="btn-delete">Delete</button>
-            </td>
-          </tr>
-          <tr>
-            <td>CS201</td>
-            <td>Data Structures</td>
-            <td>Computer Science</td>
-            <td>3</td>
-            <td>50</td>
-            <td><span class="seat-pill">20</span></td>
-            <td class="actions">
-              <button class="btn-edit">Edit</button>
-              <button class="btn-delete">Delete</button>
-            </td>
-          </tr>
-          <tr>
-            <td>SA110</td>
-            <td>System Analysis</td>
-            <td>Software Engineering</td>
-            <td>2</td>
-            <td>50</td>
-            <td><span class="seat-pill">25</span></td>
-            <td class="actions">
-              <button class="btn-edit">Edit</button>
-              <button class="btn-delete">Delete</button>
-            </td>
-          </tr>
-          <tr>
-            <td>LG150</td>
-            <td>Logic Design</td>
-            <td>Information System</td>
-            <td>4</td>
-            <td>85</td>
-            <td><span class="seat-pill">5</span></td>
-            <td class="actions">
-              <button class="btn-edit">Edit</button>
-              <button class="btn-delete">Delete</button>
-            </td>
-          </tr>
-          <tr>
-            <td>DC101</td>
-            <td>Data Communication</td>
-            <td>Information Technology</td>
-            <td>3</td>
-            <td>40</td>
-            <td><span class="seat-pill">15</span></td>
-            <td class="actions">
-              <button class="btn-edit">Edit</button>
-              <button class="btn-delete">Delete</button>
-            </td>
-          </tr>
-          <tr>
-            <td>DB101</td>
-            <td>DataBase</td>
-            <td>Information System</td>
-            <td>3</td>
-            <td>100</td>
-            <td><span class="seat-pill">30</span></td>
-            <td class="actions">
-              <button class="btn-edit">Edit</button>
-              <button class="btn-delete">Delete</button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-  </main>
+  </div>
 
   <script>
-    function toggleSidebar() {
-      document.getElementById('sidebar').classList.toggle('open');
+    function toggleMenu() {
+      document.getElementById("sidebar").classList.toggle("open");
     }
+
+    document.addEventListener("click", function (e) {
+      const sidebar = document.getElementById("sidebar");
+      if (!sidebar.contains(e.target) && !e.target.closest(".menu-btn")) {
+        sidebar.classList.remove("open");
+      }
+    });
   </script>
 </body>
 </html>

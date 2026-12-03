@@ -8,38 +8,40 @@
 </head>
 <body>
   <div class="sidebar" id="sidebar">
-    <h3>Course System</h3>
-    <a href="admin-dashboard.html">Admin Dashboard</a>
-    <a href="course-details.html">Course Details</a>
-    <a href="course-list.html">Course List</a>
-    <a href="my-schedule.html">My Schedule</a>
-    <a href="manage-students.html">Manage Students</a>
-    <a href="student-dashboard.html" class="active">Student Dashboard</a>
-    <a href="manage-courses.html">Manage Courses</a>
-  </div>
+  <h3>Course System</h3>
 
-  <div class="top">
-    <button class="menu-btn" onclick="toggleMenu()">☰</button>
-    <div class="title">
-      <h1 id="welcomeMessage">Welcome back, Student</h1>
-      <p>Student Course Registration System</p>
-    </div>
-    <div class="student-badge">
-      ID: <strong id="studentId"></strong>
-    </div>
+  <p class="group">Student</p>
+  <a href="student-dashboard.html" class="active">Student Dashboard</a>
+  <a href="course-list.html">Course List</a>
+  <a href="course-details.html">Course Details</a>
+  <a href="my-schedule.html">My Schedule</a>
+
+  <p class="group">Administrator</p>
+  <a href="admin-dashboard.html">Admin Dashboard</a>
+  <a href="manage-courses.html">Manage Courses</a>
+  <a href="manage-students.html">Manage Students</a>
+</div>
+
+<div class="top">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <div class="title">
+    <h1>Student Dashboard</h1>
+    <p>Your personal course management center</p>
   </div>
+  <a href="../index.html" class="btn-logout">Logout</a>
+</div>
 
   <div class="main">
 
     <div class="status-grid">
       <div class="card">
         <p class="status-label">Total Registered Courses</p>
-        <p class="status-value" id="totalCourses">0</p>
+        <p class="status-value" id="totalCourses">6</p>
       </div>
 
       <div class="card">
         <p class="status-label">Total Credit Hours</p>
-        <p class="status-value" id="totalCredits">0</p>
+        <p class="status-value" id="totalCredits">18</p>
       </div>
     </div>
 
@@ -58,86 +60,40 @@
       </div>
     </div>
 
-    <h2 class="section-title">Registered Courses</h2>
-    <div>
-      <table>
-        <thead>
-          <tr>
-            <th>Code</th>
-            <th>Course Name</th>
-            <th>Credits</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
-
   </div>
 
   <script>
-    // Get the logged-in student (go back to login if nobody is logged in)
-    const user = JSON.parse(localStorage.getItem("currentUser"));
+    // Name and code come from the link (sent by the login page)
+    const params = new URLSearchParams(location.search);
+    const studentName = params.get("name") || "Student";
+    const studentCode = params.get("code") || "";
 
-    if (!user) {
-      window.location.href = "registration.html";
-    }
-
-    const student = user || { firstName: "Student", lastName: "", code: "" };
-
-    const defaultCourses = [
-      { code: "CS101", name: "Intro to Programming", credits: 3 },
-      { code: "CS201", name: "Data Structures", credits: 3 },
-      { code: "SA110", name: "System Analysis", credits: 2 },
-      { code: "LG150", name: "Logic Design", credits: 4 }
+    // Same courses as My Schedule
+    const myCourses = [
+      { code: "CS201", credits: 3 },
+      { code: "LG150", credits: 4 },
+      { code: "PL101", credits: 3 },
+      { code: "DB101", credits: 3 },
+      { code: "SA110", credits: 2 },
+      { code: "DC101", credits: 3 }
     ];
 
-    const courses = JSON.parse(localStorage.getItem("registeredCourses")) || defaultCourses;
-
-    // Show student info
-    document.getElementById("welcomeMessage").textContent = "Welcome back, " + student.firstName;
-    document.getElementById("studentId").textContent = student.code;
-    document.getElementById("totalCourses").textContent = courses.length;
-
-    // Total credit hours
     let totalCredits = 0;
-    for (let i = 0; i < courses.length; i++) {
-      totalCredits += courses[i].credits;
-    }
+    myCourses.forEach(c => totalCredits += c.credits);
+
+    document.getElementById("welcomeMessage").textContent = "Welcome, " + studentName;
+    document.getElementById("studentId").textContent = studentCode;
+    document.getElementById("totalCourses").textContent = myCourses.length;
     document.getElementById("totalCredits").textContent = totalCredits;
-
-    // Registered courses table
-    const tbody = document.getElementById("tbody");
-    tbody.innerHTML = "";
-
-    if (courses.length === 0) {
-      tbody.innerHTML =
-        '<tr><td colspan="4" class="empty">No registered courses</td></tr>';
-    } else {
-      for (let i = 0; i < courses.length; i++) {
-        const c = courses[i];
-        tbody.innerHTML += `
-          <tr>
-            <td>${c.code}</td>
-            <td>${c.name}</td>
-            <td>${c.credits}</td>
-            <td><span class="badge-ok">Registered</span></td>
-          </tr>`;
-      }
-    }
 
     // Open / close the sidebar
     function toggleMenu() {
       document.getElementById("sidebar").classList.toggle("open");
     }
 
-    // Close the sidebar when clicking outside it
     document.addEventListener("click", function (e) {
       const sidebar = document.getElementById("sidebar");
-      const clickedInside = sidebar.contains(e.target);
-      const clickedMenuBtn = e.target.closest(".menu-btn");
-
-      if (!clickedInside && !clickedMenuBtn) {
+      if (!sidebar.contains(e.target) && !e.target.closest(".menu-btn")) {
         sidebar.classList.remove("open");
       }
     });
